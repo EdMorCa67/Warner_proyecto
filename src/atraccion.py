@@ -1,6 +1,6 @@
 class Atraccion:
 
-    def __init__(self, nombre, espera, duracion):
+    def __init__(self, nombre, zona):
 
         # Comprobar el nombre
         if not isinstance(nombre, str):
@@ -9,23 +9,14 @@ class Atraccion:
         if nombre.strip() == "":
             raise ValueError("El nombre no puede estar vacio")
 
-        # Comprobar el tiempo de espera
-        if not isinstance(espera, int) or isinstance(espera, bool):
-            raise TypeError("La espera debe ser un numero entero")
+        # Comprobar la zona
+        if not isinstance(zona, str):
+            raise TypeError("La zona debe ser un texto")
 
-        if espera < 0:
-            raise ValueError("La espera no puede ser negativa")
-
-        # Comprobar la duracion
-        if not isinstance(duracion, int) or isinstance(duracion, bool):
-            raise TypeError("La duracion debe ser un numero entero")
-
-        if duracion <= 0:
-            raise ValueError("La duracion debe ser mayor que cero")
+        if zona.strip() == "":
+            raise ValueError("La zona no puede estar vacia")
 
         # Guardar los atributos
         self.nombre = nombre
-        self.espera = espera
-        self.duracion = duracion
-
+        self.zona = zona
     
